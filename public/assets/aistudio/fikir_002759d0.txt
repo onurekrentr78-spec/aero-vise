@@ -1,0 +1,67 @@
+--NAVİAGSYON BARI
+logo + isim en soldan biraz sağ
+biraz boşluk
+Analiz 
+nasıl çalışır 
+Kaynak
+SSS 
+iletişim 
+navigasyonun arka planı olmasın
+
+
+en sağdan başlayarak 
+gece gündüz ayarı direk tek kenarları yumuşak kare olcak 
+dolar tl Euro
+Türkçe İngilizce  
+
+
+--ANA SAYFA
+gündüzde baştan Hex #006ad7 renginden 
+sağa örnek analiz onun sağına rüzgar gülü en soldan çok az rüzgar gelip çok az döndürcek 
+solda rüzgar senin için essin rüzgar beyazımsı olsun böyle 
+Solda Harita üzerinden konumunuzu işaretleyin; türbin kapasitesi, yıllık enerji üretimi ve tahmini amortisman süresini saniyeler içinde hesaplayın. yazısı olsun hesaplayın yazısının içinde sanki az bulutlu gök yüzü var gibi olsun
+
+2.sayfada
+
+Nasıl çalışır
+solda Tüm hesaplamalar,
+ adım adım izlenebilen veri temellerine dayanır.
+ sonra sağa sırayla adımları gir en sona rapor 
+
+
+Tek model, bütün resim
+Sadece güneşi değil, yatırımın bağlamını da gör.
+Bir parselin güneş alması tek başına yeterli değildir. Solar Advise teknik, çevresel ve ekonomik sinyalleri aynı değerlendirmede buluşturur.
+
+Parselimi analiz et
+01
+Arazi uygunluğu
+Arazi niteliği, kullanılabilir alan, eğim ve çevresel katmanlar.
+
+02
+Teknik potansiyel
+Kurulu güç, yıllık üretim ve saha koşullarına göre kapasite tahmini.
+
+03
+Ekonomik görünüm
+Tüketim, tarife ve geri ödeme varsayımlarıyla karar desteği.
+
+04
+Açıklanabilir rapor
+Sonucun nedenlerini ve dikkat edilmesi gereken noktaları özetleyen AI değerlendirmesi.
+
+
+SONRA 
+
+Sık sorulanlar yeri yap 
+AeroVise hızlı bir ilk değerlendirme sunar; sınırları baştan açık tutar.
+
+
+EN ALTA 
+deneme@aerovise.com
+
+DİĞER 
+AI chat bot kapatılabilir sürüklenip istediğimiz yere konulabilen
+
+
+
