@@ -1,56 +1,71 @@
-# AeroVise — Yapay Zeka Destekli Rüzgar Enerjisi Fizibilite Platformu
+<div align="center">
 
-**AeroVise**, bireysel yatırımcılar, sanayi tesisleri ve enerji geliştiricileri için geliştirilmiş, harita ve canlı veri destekli rüzgar enerjisi ön fizibilite ve karar destek platformudur.
+# 🌬️ AeroVise
 
-## Özellikler
+### Bu arazide rüzgar türbini kurmaya değer mi?
 
-- **Fizik ve Üretim Motoru (`windPhysics.ts`):** Seçilen koordinat veya parsel için rüzgar hızı, yükseklik düzeltmesi, Weibull dağılımı ve özel türbin güç eğrileriyle yıllık üretim (AEP) tahmini.
-- **2026 Türkiye Finans ve EPİAŞ Entegrasyonu:** Piyasa takas fiyatı, teşvik/mahsuplaşma senaryoları, nakit akışı, geri ödeme süresi ve duyarlılık analizleri.
-- **Yakındaki Aktif Santraller (`NearbyWindFarmsPanel` & `globalWindFarms.ts`):** Global Wind Farms veri seti üzerinden belirli yarıçaptaki (50 km – Tüm Türkiye) mevcut santrallerin harita ve üretim karşılaştırması.
-- **Site Hunter (Saha Avcısı):** Bölgedeki en yüksek rüzgar potansiyeline sahip noktaları otomatik tarama.
-- **Tapu / Parsel Geometrisi:** Parsel verisi yükleme ve harita (Leaflet / Türkiye haritası) üzerinde saha analizi.
-- **Lite & Pro Arayüz + Karşılaştırma:** Hızlı özet görünümü (Lite) ve detaylı mühendislik/grafik çalışma alanı (Pro), çoklu analiz karşılaştırma ve bulut geçmişi (Firebase).
-- **Yapay Zeka Danışmanı & PDF Raporu:** Teknik terim açıklamaları, bağlamsal AI sohbet asistanı (`FloatingAiChat`) ve indirilebilir Türkçe PDF fizibilite raporu.
+Haritadan yerini seç, rüzgarın ne kazandırabileceğini gör.
 
-## Teknolojiler
+**[🚀 Canlı Demo](https://aero-vise.vercel.app)**
 
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS, Leaflet
-- **Backend / Sunucu:** TypeScript (`server.ts`), Node.js / Bun
-- **Veri & Altyapı:** Open-Meteo, EPİAŞ Şeffaflık Platformu verileri, Global Wind Farms veri seti, Firebase Auth & Firestore
+*2053 Hackathon · Karabük Üniversitesi Yapay Zeka Kulübü · **Project Park***
 
-## Kurulum ve Çalıştırma
+</div>
 
-Projeyi bilgisayarınızda yerel olarak çalıştırmak için **Node.js (v18+)** ve **npm** kurulu olmalıdır.
+---
 
-1. **Depoyu klonlayın ve proje klasörüne girin:**
-   ```bash
-   git clone https://github.com/onurekrentr78-spec/aero-vise.git
-   cd aero-vise
-   ```
+## 💡 Neden AeroVise?
 
-2. **Bağımlılıkları yükleyin:**
-   ```bash
-   npm install
-   ```
+Rüzgar enerjisine yatırım düşünen biri rüzgar verisini, türbin seçimini, elektrik fiyatını, teşvikleri ve finans hesabını ayrı ayrı araştırmak zorunda kalır. **AeroVise** bunları tek ekranda birleştirir ve anlaşılır bir ön fizibilite sunar.
 
-3. **Ortam değişkenlerini ayarlayın:**
-   Proje kök dizinindeki `.env.example` dosyasını `.env` olarak kopyalayın ve gerekli API anahtarlarını doldurun.
+Hedef kitlemiz: bireysel yatırımcılar, sanayi tesisleri ve enerji geliştiricileri.
 
-4. **Geliştirme sunucusunu başlatın:**
-   ```bash
-   npm run dev
-   ```
+## ✨ Özellikler
 
-5. **Uygulamayı açın:**
-   Tarayıcınızdan `http://localhost:3000` adresine giderek uygulamayı kullanmaya başlayabilirsiniz.
+| | Özellik | Ne yapar? |
+| --- | --- | --- |
+| 🌪️ | **Rüzgar fiziği motoru** | Weibull dağılımı, yükseklik ve hava yoğunluğu düzeltmesi ve türbin güç eğrileriyle yıllık üretimi tahmin eder |
+| 💰 | **Finans analizi** | Geri ödeme süresi, iç verim oranı (IRR), teşvikler, duyarlılık analizi ve SKDM değerlendirmesi |
+| ⚡ | **Şebeke ve hibrit** | Saatlik mahsuplaşma; güneş ve batarya ile karşılaştırma |
+| 🗺️ | **Yakındaki santraller** | 19.000'den fazla kayıtlık küresel veri setiyle karşılaştırma |
+| 🎯 | **Saha Avcısı** | Bölgede daha yüksek potansiyelli noktaları tarar |
+| 📄 | **Tapu analizi** | Tapu belgesinden parsel bilgilerini yapay zeka ile okur |
+| 🤖 | **AI danışman** | Sonuçları ve teknik terimleri sade dille açıklar |
+| 📊 | **Lite ve Pro görünüm** | Hızlı özet veya ayrıntılı mühendislik ekranı |
+| 🧾 | **PDF raporu** | Analizi indirilebilir rapora dönüştürür |
 
-*(İsteğe bağlı: Bun kullanıyorsanız `bun install` ve `bun run dev` komutlarını da kullanabilirsiniz.)*
+Türkçe / İngilizce · Açık / koyu tema · TRY / USD / EUR
 
-## Takım
+## 🎮 Demoda deneyin
+
+1. [Canlı demoyu](https://aero-vise.vercel.app) açın ve **Analiz** sayfasına geçin.
+2. Haritadan bir konum seçip **Analizi Başlat**'a basın.
+3. **Lite** özeti inceleyin, sonra **Pro** görünüme geçin.
+4. Yapay zeka asistanına "Bu saha yatırım için uygun mu?" diye sorun.
+5. **PDF Raporu**'nu indirin.
+
+## ⚙️ Nasıl çalışır?
+
+```mermaid
+flowchart LR
+    A[📍 Konum] --> B[🌬️ Rüzgar verisi] --> C[⚡ Üretim hesabı] --> D[💰 Finans modeli] --> E[🤖 Rapor ve AI yorumu]
+```
+
+Sayısal sonuçlar hesaplama motorundan gelir; yapay zeka bunları yorumlamak için kullanılır. Hesaplama motoru otomatik testlerle kontrol edilir.
+
+## 🛠️ Teknolojiler
+
+**React · TypeScript · Vite · Tailwind CSS · Leaflet · Express · Google Gemini · Firebase · Vercel**
+
+Veri kaynakları: Open-Meteo (ERA5), OpenStreetMap, EPİAŞ verileri ve küresel rüzgar santrali veri seti.
+
+## 👥 Project Park
 
 - **Onur Ekren**
 - **Emirhan Ünal**
-- **Mert Yılmaz Yıldırım**
 - **Ayşe Sıla Akyavuz**
+- **Mert Yılmaz Yıldırım**
 
-> **Hackathon 2053** — Karabük Üniversitesi Yapay Zeka Kulübü
+---
+
+> ⚠️ AeroVise bir ön değerlendirme aracıdır. Yatırım kararı için saha ölçümü ve uzman mühendislik çalışması gerekir.
