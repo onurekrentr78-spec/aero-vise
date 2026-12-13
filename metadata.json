@@ -1,0 +1,8 @@
+{
+  "name": "Remix WindTurbine AI Estimator FINAL",
+  "description": "Interactive map tool to calculate wind turbine capacity, annual energy production, and ROI with AI analysis.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

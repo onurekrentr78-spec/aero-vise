@@ -1,0 +1,200 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isAuthenticated() {
+      return request.auth != null
+        && request.auth.uid != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidDocId(id) {
+      return id is string && id.size() >= 6 && id.size() <= 128 && id.matches('^[A-Za-z0-9_-]+$');
+    }
+
+    function isValidShareId(id) {
+      return id is string && id.size() >= 12 && id.size() <= 64 && id.matches('^[A-Za-z0-9_-]+$');
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 254
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedAnalysis(data, userId, analysisId) {
+      return data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'title',
+        'siteTitle',
+        'lat',
+        'lng',
+        'turbineId',
+        'turbineName',
+        'turbineCount',
+        'hubHeightM',
+        'netAepMWh',
+        'capacityFactorPct',
+        'paybackYears',
+        'payloadJson',
+        'createdAt',
+        'updatedAt'
+      ])
+        && data.keys().hasAll([
+          'id',
+          'ownerId',
+          'title',
+          'siteTitle',
+          'lat',
+          'lng',
+          'turbineId',
+          'turbineName',
+          'turbineCount',
+          'hubHeightM',
+          'netAepMWh',
+          'capacityFactorPct',
+          'paybackYears',
+          'payloadJson',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id is string
+        && data.id == analysisId
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 180
+        && data.siteTitle is string
+        && data.siteTitle.size() >= 1
+        && data.siteTitle.size() <= 140
+        && data.lat is number
+        && data.lat >= -90
+        && data.lat <= 90
+        && data.lng is number
+        && data.lng >= -180
+        && data.lng <= 180
+        && data.turbineId is string
+        && data.turbineId.size() >= 2
+        && data.turbineId.size() <= 80
+        && data.turbineName is string
+        && data.turbineName.size() >= 2
+        && data.turbineName.size() <= 120
+        && data.turbineCount is int
+        && data.turbineCount >= 1
+        && data.turbineCount <= 100
+        && data.hubHeightM is number
+        && data.hubHeightM >= 10
+        && data.hubHeightM <= 260
+        && data.netAepMWh is number
+        && data.netAepMWh >= 0
+        && data.netAepMWh <= 10000000
+        && data.capacityFactorPct is number
+        && data.capacityFactorPct >= 0
+        && data.capacityFactorPct <= 100
+        && data.paybackYears is number
+        && data.paybackYears >= 0
+        && data.paybackYears <= 100
+        && data.payloadJson is string
+        && data.payloadJson.size() >= 2
+        && data.payloadJson.size() <= 250000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSharedReport(data, shareId) {
+      return data.keys().hasOnly([
+        'shareId',
+        'ownerId',
+        'siteTitle',
+        'turbineName',
+        'payloadJson',
+        'createdAt'
+      ])
+        && data.keys().hasAll([
+          'shareId',
+          'ownerId',
+          'siteTitle',
+          'turbineName',
+          'payloadJson',
+          'createdAt'
+        ])
+        && data.shareId is string
+        && data.shareId == shareId
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.siteTitle is string
+        && data.siteTitle.size() >= 1
+        && data.siteTitle.size() <= 140
+        && data.turbineName is string
+        && data.turbineName.size() >= 2
+        && data.turbineName.size() <= 120
+        && data.payloadJson is string
+        && data.payloadJson.size() >= 2
+        && data.payloadJson.size() <= 64000
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isOwner(userId);
+
+      match /analyses/{analysisId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidDocId(analysisId)
+          && isValidSavedAnalysis(request.resource.data, userId, analysisId)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidDocId(analysisId)
+          && isValidSavedAnalysis(request.resource.data, userId, analysisId)
+          && request.resource.data.ownerId == resource.data.ownerId
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /sharedReports/{shareId} {
+      allow get: if isValidShareId(shareId);
+      allow list: if false;
+      allow create: if isAuthenticated()
+        && isValidShareId(shareId)
+        && isValidSharedReport(request.resource.data, shareId)
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+  }
+}

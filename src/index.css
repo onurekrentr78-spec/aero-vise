@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(7, 17, 31, 0.82) !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+.aerovise-dark-tiles {
+  filter: invert(100%) hue-rotate(192deg) brightness(90%) contrast(94%) saturate(80%);
+}
+
+.aerovise-radius-label {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(16, 185, 129, 0.5) !important;
+  border-radius: 6px !important;
+  padding: 2px 7px !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14) !important;
+}
+
+.aerovise-radius-label::before {
+  display: none !important;
+}
+
+.dark .aerovise-radius-label {
+  background: rgba(7, 17, 31, 0.92) !important;
+  border-color: rgba(52, 211, 153, 0.5) !important;
+}
+
+.dark .aerovise-radius-label span {
+  color: #34d399 !important;
+}
+
+.dark .leaflet-control-scale-line {
+  background: rgba(7, 17, 31, 0.86) !important;
+  border-color: #64748b !important;
+  color: #e2e8f0 !important;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
+
+@layer base {
+  :root {
+    --map-label-halo: rgba(255, 255, 255, 0.88);
+  }
+
+  .dark {
+    --map-label-halo: rgba(8, 25, 43, 0.9);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    font-kerning: normal;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Coordinated 3-phase aerodynamic wind flow synchronized with the 3-blade turbine (9s cycle = 3s per blade sweep) */
+@keyframes aerovise-breeze-stream {
+  0% {
+    stroke-dashoffset: 1650;
+    opacity: 0.12;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  62% {
+    opacity: 0.72;
+  }
+  88% {
+    opacity: 0.35;
+  }
+  100% {
+    stroke-dashoffset: -1650;
+    opacity: 0.12;
+  }
+}
+
+/* Smooth steady rotation: 360deg in 9s => each of the 3 blades passes the incoming wind stream every 3s */
+@keyframes aerovise-turbine-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aerovise-rotor-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aerovise-breeze-stream {
+  stroke-dasharray: 460 1190;
+  animation: aerovise-breeze-stream 9s linear infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.aerovise-turbine-rotor {
+  transform-box: view-box;
+  transform-origin: 140px 136px;
+  animation: aerovise-turbine-spin 9s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aerovise-breeze-stream,
+  .aerovise-turbine-rotor,
+  .aerovise-loading-rotor {
+    animation: none !important;
+  }
+}
