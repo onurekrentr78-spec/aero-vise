@@ -1196,6 +1196,9 @@ Yanıtı sade, akıcı Türkçe ile 3 kısa bölümde (markdown başlık kullanm
     }
   });
 
+  // Vercel'de statik dosyaları Vercel sunar; burada yalnızca /api uçları gerekir.
+  if (process.env.VERCEL) return app;
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -1216,4 +1219,4 @@ Yanıtı sade, akıcı Türkçe ile 3 kısa bölümde (markdown başlık kullanm
   });
 }
 
-createServer();
+export default createServer();
